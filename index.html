@@ -1,0 +1,3226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>School Website</title>
+
+<style>
+
+
+/* Reset and general styles */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+/* BODY */
+body{
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+
+.hero{
+  background:
+    linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)),
+    url("https://i.postimg.cc/kG5v9g9S/images-(5).jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+  
+
+/* Optional: keyframes for zoom-in effect */
+@keyframes zoomInBackground {
+  from {
+    background-size: 100%;
+  }
+  to {
+    background-size: 110%; /* Slight zoom-in */
+  }
+}
+
+h2{
+   text-align:center;
+}
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:70px;
+  background:#002f47;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 20px;
+  z-index:1000;
+  color:white;
+}
+
+ h1 {
+     Color: orange;
+     margin-top: 30px;
+     margin-bottom:10px;
+     font-family:Georgia, serif;
+     font-size:25px;
+     text-align: center;
+ }
+ 
+ .hero-content p {
+     font-size:18px;
+     text-align: center;
+     font-weight: bold;
+     background: rgba(255, 255, 255, 0.6); /* semi-transparent white */
+     border: 1px solid yellow;
+     border-radius:15px;
+     color: green;
+ }
+
+/* Logo styles */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: yellow;
+  font-weight:bold;
+}
+.logo img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: white;
+}
+
+.menu-btn {
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* ==========================
+   SEARCH BAR
+========================== */
+
+.search-container{
+    position:relative;
+    width:80%;
+    max-width:600px;
+    margin:20px auto;
+}
+
+.search-input{
+    width:100%;
+    height:55px;
+    padding:0 70px 0 20px; /* leaves space for button */
+    border:none;
+    outline:none;
+    border-radius:50px;
+    background: rgba(255, 255, 255, 0.9); /* semi-transparent white */
+    font-size:16px;
+    color:#333;
+    box-shadow:0 5px 20px rgba(0,0,0,0.35);
+    transition:0.3s;
+}
+
+.search-input:focus{
+    box-shadow:0 5px 25px rgba(0,0,0,0.25);
+}
+
+.search-input::placeholder{
+    color:#888;
+}
+
+.search-btn{
+    position:absolute;
+    top:50%;
+    right:5px;
+    transform:translateY(-50%);
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:none;
+    color:#fff;
+    font-size:18px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.3s;
+}
+
+.search-btn:hover{
+    background:#e68900;
+    transform:translateY(-50%) scale(1.05);
+}
+
+.search-btn:active{
+    transform:translateY(-50%) scale(0.95);
+}
+
+/* ==========================
+   MOBILE RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    .search-container{
+        max-width:100%;
+    }
+
+    .search-input{
+        height:50px;
+        font-size:15px;
+        padding:0 65px 0 15px;
+    }
+
+    .search-btn{
+        width:35px;
+        height:35px;
+        font-size:16px;
+    }
+}
+
+@media(max-width:480px){
+
+    .search-input{
+        height:38px;
+        font-size:14px;
+        padding:0 60px 0 15px;
+    }
+
+    .search-btn{
+        width:38px;
+        height:38px;
+        right:5px;
+        font-size:15px;
+    }
+}
+
+
+/* Mobile menu styles with semi-transparent background */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 180px;
+  height: 90vh;
+  background: rgba(255, 127, 80, 1); /* semi-transparent white */
+  z-index: 2000;
+  transition: 0.4s;
+  overflow-y: auto;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+}
+.mobile-menu.active {
+  right: 0;
+}
+.close-btn {
+  font-size: 30px;
+  padding: 15px;
+  text-align: right;
+  cursor: pointer;
+  color: red;
+}
+.mobile-menu ul {
+  list-style: none;
+}
+.mobile-menu ul li {
+  border-bottom: 1px solid #eee;
+}
+.mobile-menu ul li a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #333;
+}
+.dropdown > a {
+  display: block;
+  padding: 15px;
+  cursor: pointer;
+  position: relative;
+}
+.submenu {
+  display: none;
+  padding-left: 20px;
+  background: rgba(255, 255, 255, 0.5); /* semi-transparent white */
+  font-size: 14px;
+  border-radius: 4px; /* optional: rounded corners for better appearance */
+}
+
+/* Show submenu when active */
+.submenu.active {
+  display: block;
+}
+
+/* Sections styles - now transparent background and visible */
+section {
+  display: none; /* hide all by default */
+  padding: 80px 2px;
+  min-height: 100vh;
+  background: lightgray;
+}
+section.active {
+  display: block;
+}
+.subsection {
+  margin-top: 20px;
+  
+}
+    
+/* =========================
+   FOOTER
+========================= */
+.footer{
+    background:#002147;
+    color:#fff;
+    padding-top:50px;
+}
+
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 30px 40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.footer-section h3{
+    font-size:18px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.footer-section h4{
+    margin:10px 0;
+    font-family:Georgia, serif;
+}
+
+.footer-section p,
+.footer-section a{
+    display:block;
+    color:#f1f1f1;
+    text-decoration:none;
+    font-size:16px;
+    line-height:1.8;
+    margin-bottom:14px;
+}
+
+.footer-section a{
+    transition:.3s;
+}
+
+.footer-section a:hover{
+    color:#ffd700;
+    padding-left:5px;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.2);
+    text-align:center;
+    padding:25px 20px;
+}
+
+.footer-bottom p{
+    margin:8px 0;
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* =========================
+   BACK TO TOP BUTTON
+========================= */
+.top{
+    position:fixed;
+    right:20px;
+    bottom:90px;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#ffc107;
+    color:#000;
+    text-decoration:none;
+    font-weight:bold;
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width:768px){
+
+    .footer{
+        padding-top:40px;
+    }
+
+    .footer-container{
+        grid-template-columns:1fr;
+        gap:10px;
+        padding:0 35px 35px;
+    }
+
+    .footer-section h3{
+        font-size:20px;
+        text-align:center;
+        color:yellow;
+    }
+
+    .footer-section h4{
+        font-size:18px;
+        color:lightgreen;
+    }
+
+    .footer-section p,
+    .footer-section a{
+        font-size:15px;
+        line-height:25px;
+    }
+
+    .footer-section a{
+        margin-left:10px;
+        font-weight:bold;
+        
+        
+    }
+
+    .footer-bottom{
+        padding:5px;
+    }
+
+    .footer-bottom p{
+        font-size:14px;
+    }
+}
+
+/* LEADERS SECTION */
+.leaders-section{
+  margin:0;
+  padding:10px 0;
+}
+
+.leaders-section h2{
+  text-align:center;
+  color:#002147;
+  margin:0 0 15px 0;
+}
+
+/* GRID */
+.leaders-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:10px;
+  margin:0;
+  padding:0;
+}
+
+/* CARD */
+.leader-card{
+  text-align:center;
+  padding:8px;
+  border-radius:10px;
+}
+
+.leader-card img{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+  margin:0 auto 8px;
+}
+
+.leader-card h3{
+  font-size:14px;
+  margin:4px 0;
+  color:#002147;
+}
+
+.position{
+  font-size:12px;
+  font-weight:bold;
+  color:#0077cc;
+  margin:2px 0;
+}
+
+.message{
+  font-size:11px;
+  line-height:1.3;
+  margin-top:4px;
+  color:#555;
+}
+
+/* TABLET */
+@media (max-width:1024px){
+  .leaders-grid{
+    grid-template-columns:repeat(3, 1fr);
+  }
+}
+
+/* MOBILE */
+@media (max-width:768px){
+  .leaders-grid{
+    grid-template-columns:repeat(2, 1fr);
+    gap:8px;
+  }
+
+  .leader-card img{
+    width:110px;
+    height:110px;
+  }
+
+  .leader-card h3{
+    font-size:14px;
+  }
+
+  .position,
+  .message{
+    font-size:12px;
+  }
+}
+
+
+/* SCHOOL OVERVIEW */
+.viewers{
+    padding:40px 20px;
+}
+
+.overview-container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.overview-container h2{
+    text-align:center;
+    color:#002147;
+    margin-bottom:20px;
+}
+
+.overview-container p{
+    font-size:16px;
+    line-height:1.8;
+    color:#444;
+    margin-bottom:15px;
+    text-align:justify;
+}
+
+@media(max-width:768px){
+    .viewers{
+        padding:25px 15px;
+    }
+
+    .overview-container p{
+        font-size:16px;
+        line-height:1.7;
+    }
+}
+
+
+/* FACILITIES */
+.facilities{
+    padding:10px 10px;
+}
+
+.facilities h2{
+    text-align:center;
+    color:#002147;
+    margin-bottom:25px;
+}
+
+.facilities-grid{
+    display:grid;
+    grid-template-columns:repeat(1,1fr);
+    gap:20px;
+}
+
+.facility-card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    text-align:center;
+    transition:0.3s;
+}
+
+.facility-card:hover{
+    transform:translateY(-5px);
+}
+
+.facility-card img{
+    width:160px;
+    height:160px;
+    object-fit:cover;
+}
+
+.facility-card h3{
+    margin:10px 0 5px;
+    color:#002147;
+    font-size:16px;
+}
+
+.facility-card p{
+    font-size:13px;
+    color:#555;
+    padding:0 10px 15px;
+    line-height:1.4;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .facilities-grid{
+        grid-template-columns:repeat(1,1fr);
+    }
+}
+
+
+/* DAY SCHOLAR SECTION */
+.fees-day{
+    padding:40px 20px;
+}
+
+.fees-day h2{
+    text-align:center;
+    color:#002147;
+    margin-bottom:20px;
+}
+
+.fee-note{
+    text-align:center;
+    font-size:14px;
+    color:#555;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+/* GRID FOR FEES */
+.fees-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    max-width:700px;
+    margin:auto;
+}
+
+.fee-card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.fee-card h3{
+    color:#002147;
+    margin-bottom:10px;
+}
+
+/* INFO BLOCKS */
+.info-block{
+    max-width:800px;
+    margin:25px auto;
+    background:#f9fbff;
+    padding:20px;
+    border-left:5px solid #002147;
+    border-radius:8px;
+}
+
+.info-block h3{
+    color:#002147;
+    margin-bottom:10px;
+}
+
+.info-block p{
+    font-size:14px;
+    color:#444;
+    line-height:1.6;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .fees-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* BOARDING SECTION */
+.fees-boarding{
+    padding:40px 20px;
+}
+
+.fees-boarding h2{
+    text-align:center;
+    color:#002147;
+    margin-bottom:20px;
+}
+
+.fee-note{
+    text-align:center;
+    font-size:14px;
+    color:#555;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+/* FEES GRID */
+.fees-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:900px;
+    margin:auto;
+}
+
+.fee-card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.fee-card h3{
+    color:#002147;
+    margin-bottom:10px;
+}
+
+/* INFO BLOCKS */
+.info-block{
+    max-width:850px;
+    margin:25px auto;
+    background:#f9fbff;
+    padding:20px;
+    border-left:5px solid #002147;
+    border-radius:8px;
+}
+
+.info-block h3{
+    color:#002147;
+    margin-bottom:10px;
+}
+
+.info-block p{
+    font-size:14px;
+    color:#444;
+    line-height:1.6;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .fees-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+
+
+/* A-LEVEL SECTION OVERRIDE (OPTIONAL) */
+.fees-alevel h2{
+    text-align:center;
+    color:#002147;
+    margin-bottom:20px;
+}
+
+.fees-alevel .fee-card{
+    border-top:3px solid #002147;
+}
+
+
+/* O-LEVEL ACADEMICS */
+.olevel-academics{
+    padding:40px 20px;
+}
+
+.olevel-academics h2{
+    text-align:center;
+    color:#002147;
+    margin-bottom:20px;
+}
+
+.olevel-academics .fee-note{
+    text-align:center;
+    font-size:14px;
+    color:#555;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+.info-block{
+    max-width:850px;
+    margin:20px auto;
+    background:#f9fbff;
+    padding:20px;
+    border-left:5px solid #002147;
+    border-radius:8px;
+}
+
+.info-block h3{
+    color:#002147;
+    margin-bottom:10px;
+}
+
+.info-block p{
+    font-size:14px;
+    color:#444;
+    line-height:1.6;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .olevel-academics{
+        padding:25px 15px;
+    }
+}
+
+.alevel-academics{
+    padding:50px 15px;
+    background:#f7f9fc;
+}
+
+.overview-container{
+    max-width:950px;
+    margin:auto;
+}
+
+/* TITLE */
+.alevel-academics h2{
+    text-align:center;
+    color:#002147;
+    font-size:28px;
+    margin-bottom:10px;
+    position:relative;
+}
+
+.alevel-academics h2::after{
+    content:"";
+    width:80px;
+    height:3px;
+    background:#0077cc;
+    display:block;
+    margin:10px auto 0;
+    border-radius:5px;
+}
+
+/* INTRO TEXT */
+.fee-note{
+    text-align:center;
+    max-width:750px;
+    margin:20px auto 40px;
+    font-size:15px;
+    color:#555;
+    line-height:1.7;
+}
+
+/* SECTION BLOCKS */
+.info-block{
+    background:#ffffff;
+    margin-bottom:25px;
+    padding:22px 25px;
+    border-radius:10px;
+    border-left:5px solid #002147;
+    box-shadow:0 3px 10px rgba(0,0,0,0.06);
+    transition:0.3s ease;
+}
+
+.info-block:hover{
+    transform:translateY(-4px);
+    box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* HEADINGS */
+.info-block h3{
+    color:#002147;
+    font-size:19px;
+    margin-bottom:10px;
+}
+
+/* TEXT */
+.info-block p{
+    font-size:14.5px;
+    color:#444;
+    line-height:1.7;
+}
+
+/* HIGHLIGHT SUBJECTS */
+.info-block b{
+    color:#0077cc;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .alevel-academics{
+        padding:30px 12px;
+    }
+
+    .alevel-academics h2{
+        font-size:22px;
+    }
+
+    .info-block{
+        padding:18px;
+    }
+}
+
+.results-page{
+    padding:40px 15px;
+    background:#f7f9fc;
+    font-family:Arial, sans-serif;
+}
+
+/* HEADER */
+.results-header{
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+    margin-bottom:40px;
+}
+
+.results-header h1{
+    color:#002147;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.results-header p{
+    color:#555;
+    font-size:15px;
+    line-height:1.7;
+}
+
+/* SECTIONS */
+.results-section{
+    max-width:900px;
+    margin:30px auto;
+}
+
+.results-section h2{
+    color:#002147;
+    font-size:22px;
+    border-left:5px solid #0077cc;
+    padding-left:10px;
+    margin-bottom:15px;
+}
+
+/* CARDS */
+.result-card{
+    background:#fff;
+    padding:18px 20px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.06);
+    transition:0.3s;
+}
+
+.result-card:hover{
+    transform:translateY(-3px);
+}
+
+.result-card h3{
+    color:#002147;
+    margin-bottom:8px;
+    font-size:17px;
+}
+
+.result-card p{
+    color:#444;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .results-header h1{
+        font-size:22px;
+    }
+
+    .results-section h2{
+        font-size:18px;
+    }
+
+    .result-card{
+        padding:15px;
+    }
+}
+
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+/* ITEM */
+.gallery-item{
+    position:relative;
+    overflow:hidden;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.gallery-item img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    transition:0.3s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.1);
+}
+
+/* CAPTION */
+.caption{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    background:rgba(0,0,0,0.6);
+    color:white;
+    font-size:12px;
+    padding:6px;
+    text-align:center;
+}
+
+/* POPUP */
+.gallery-popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.85);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-content{
+    max-width:90%;
+    text-align:center;
+    animation:pop 0.3s ease;
+}
+
+.popup-content img{
+    width:100%;
+    max-height:80vh;
+    border-radius:10px;
+}
+
+.popup-content p{
+    color:white;
+    margin-top:10px;
+    font-size:14px;
+}
+
+
+/* ANIMATION */
+@keyframes pop{
+    from{transform:scale(0.6); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+/* MOBILE: 3 PER ROW */
+@media(max-width:768px){
+    .gallery-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .gallery-item img{
+        height:110px;
+    }
+}
+
+
+.contact-header{
+    text-align:center;
+    margin-bottom:0px;
+}
+
+.contact-header h1{
+    color:#002147;
+    font-size:28px;
+    margin-bottom:0px;
+}
+
+.contact-header p{
+    color:#555;
+    font-size:14px;
+    line-height:1.6;
+    margin:0px 10px;
+}
+
+/* GRID */
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin:30px 10px;
+}
+
+/* CARD */
+.contact-card{
+    background:#fff;
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.06);
+}
+
+.contact-card h3{
+    color:#002147;
+    margin-bottom:8px;
+}
+
+.contact-card p{
+    color:#444;
+    font-size:14px;
+}
+
+/* FORM */
+.contact-form-box{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.06);
+}
+
+.contact-form-box h2{
+    color:#002147;
+    margin-bottom:15px;
+}
+
+.contact-form-box form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.contact-form-box input,
+.contact-form-box textarea{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.contact-form-box button{
+    padding:10px;
+    background:#002147;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contact-form-box button:hover{
+    background:#0077cc;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact-header h1{
+        font-size:22px;
+    }
+}
+
+.map-box{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.06);
+    margin-bottom:30px;
+}
+
+.map-box h2{
+    color:#002147;
+    margin-bottom:15px;
+}
+
+/* Popup Container */
+#customPopup {
+  position: fixed;
+  top: 70px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 250px;
+  max-width: 350px;
+  padding: 15px 20px;
+  background: lightgray;
+  color: red;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.5s ease;
+}
+
+/* Show Animation */
+#customPopup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+</style>
+</head>
+<body>
+
+<div id="customPopup">
+  <span id="popupMessage"></span>
+</div>
+
+<header>
+  <div class="logo">
+    <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="School Logo" />
+    <span>KIBANDA SECONDARY SCHOOL</span>
+  </div>
+  
+  <div class="menu-btn" id="menuBtn">☰</div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="mobile-menu">
+  <div class="close-btn" id="closeBtn">×</div>
+
+  <ul>
+        <li><a href="#home" data-target="home">Home</a></li>
+        <li><a href="#updates" data-target="updates">Updates</a></li>
+        
+    <li class="dropdown">
+      <a href="#about" data-target="about">About Us</a>
+      <ul class="submenu" id="aboutSubmenu">
+        <li>
+            <a href="#overview" data-target="overview">Overview</a></li>
+        
+        <li><a href="#board" data-target="board">Board of Directors</a></li>
+        <li><a href="#teachers" data-target="teachers">Academic Staff</a></li>
+        
+        <li><a href="#pta" data-target="pta">PTA Committee</a></li>
+        
+        <li><a href="#facilities" data-target="facilities">Facilities</a></li>
+      </ul>
+    </li>
+    
+    
+    <li class="dropdown">
+      <a href="#fees" data-target="fees">Fees Structure</a>
+      
+      <ul class="submenu" id="feesSubmenu">
+        <li><a href="#O-feesDetails" data-target="O-feesDetails">O'Level</a></li>
+        
+        <li><a href="#A-feesDetails" data-target="A-feesDetails">A'Level</a></li>
+      </ul>
+      
+    </li>
+    <li class="dropdown">
+      <a href="#academics" data-target="academics">Academics</a>
+      <ul class="submenu" id="academicsSubmenu">
+          
+        <li><a href="#o-level" data-target="o-level">O-Level Subjects</a></li>
+        <li><a href="#a-level" data-target="a-level">A-Level Subjects</a></li>
+        <li><a href="#results" data-target="results">Results</a></li>
+      </ul>
+    </li>
+    <li class="dropdown">
+      <a href="#students" data-target="students">Students Life</a>
+      <ul class="submenu" id="studentsSubmenu">
+        <li><a href="#leadership" data-target="leadership">Leadership</a></li>
+        <li><a href="#clubs" data-target="clubs">Clubs</a></li>
+        <li><a href="#sports" data-target="sports">Sports</a></li>
+      </ul>
+    </li>
+    <li><a href="#gallery" data-target="gallery">Gallery</a></li>
+    <li><a href="#contact" data-target="contact">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+      
+      <div class="search-container">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search..." />
+      <button class="search-btn" id="searchBtn">🔍</button>
+    </div>
+      
+    <h1>KIBANDA SECONDARY SCHOOL</h1>
+    <p>Education For Nation Building</p>
+  </div>
+   
+   <div style="max-width:900px;margin:50px 0;padding:20px;background:rgba(245,245,245,0.1);border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.1);text-align:left;">
+    <p style="font-size:16px;line-height:1.5;color:white; margin-bottom:0;">
+        <b>Welcome to Kibanda Secondary School</b><br> A mixed day & boarding school for boys and girls.  
+We offer O-Level & A-Level in Sciences & Arts.<br>
+<b>Our focus:</b> quality education that builds skills, values & knowledge for success today and tomorrow.
+    </p>
+    
+    
+    <style>
+.csection {
+    padding: 0px 0px;
+    max-width: 100%;
+    margin: auto;
+}
+
+.csection-title {
+    text-align: center;
+    margin: 30px 10px 10px;
+    color: purple;
+    border: 1px solid white;
+    border-radius: 20px;
+    background:grey;
+}
+.ccards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.ccard {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    line-height:22px;
+}
+.ccard h3 {
+    margin: 10px 0;
+    color: #004080;
+}
+.cstats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+.cstat-box {
+    background: #004080;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.cprincipal {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    line-height:21px;
+}
+</style>
+
+<!-- Latest News -->
+<div class="csection">
+    <h2 class="csection-title">Why Choose Us?</h2>
+     <div class="ccards">
+    <div class="ccard">
+    <h3>🔥 Shaping Future Leaders</h3>
+    <p>
+        At Kibanda Secondary School, we do not simply educate students;
+        we prepare future leaders, innovators, professionals, and
+        responsible citizens who will transform their communities and the world.
+    </p>
+</div>
+
+<div class="ccard">
+    <h3>🎓 Excellence Is Our Standard</h3>
+    <p>
+        We believe every learner has the potential to achieve greatness.
+        Through quality teaching, discipline, and dedication, we inspire
+        students to pursue excellence in every aspect of life.
+    </p>
+</div>
+
+<div class="ccard">
+    <h3>🤝 A Trusted Partner for Parents</h3>
+    <p>
+        Parents entrust us with their children's future. We honor that trust
+        by providing a safe, supportive, and academically focused environment
+        where every student can thrive.
+    </p>
+</div>
+
+<div class="ccard">
+    <h3>🚀 Preparing Students for Tomorrow</h3>
+    <p>
+        In a rapidly changing world, we equip learners with knowledge,
+        skills, confidence, creativity, and digital literacy needed to
+        succeed in higher education, careers, and life.
+    </p>
+</div>
+</div>
+</div>
+
+<!-- Statistics -->
+<div class="csection">
+    <h2 class="csection-title">School Statistics</h2>
+    <div class="cstats">
+        <div class="cstat-box">
+            <h1>1000+</h1>
+            <p>Students</p>
+        </div>
+        <div class="cstat-box">
+            <h1>50+</h1>
+            <p>Teachers</p>
+        </div>
+        <div class="cstat-box">
+            <h1>10+</h1>
+            <p>Clubs</p>
+        </div>
+        <div class="cstat-box">
+            <h1>95%</h1>
+            <p>Success Rate</p>
+        </div>
+    </div>
+</div>
+
+<!-- Vision & Mission -->
+<div class="csection">
+    <h2 class="csection-title">Vision & Mission</h2>
+    <div class="ccards">
+        <div class="ccard">
+            <h3>🌟 Vision</h3>
+            <p>
+                To be a leading center of academic excellence producing
+                responsible and innovative citizens.
+            </p>
+        </div>
+        <div class="ccard">
+            <h3>🎯 Mission</h3>
+            <p>
+                To provide holistic education through quality teaching,
+                discipline and leadership development.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Principal's Message -->
+<div class="csection">
+    <h2 class="csection-title">Principal's Message</h2>
+    <div class="cprincipal">
+        <p>
+            Welcome to Kibanda Secondary School. We are committed to
+            providing quality education that equips learners with the
+            skills, values and knowledge needed to succeed in today's
+            world.
+        </p>
+    </div>
+</div>
+
+
+
+    
+</div>
+</section>
+
+
+
+<!-- Sample Sections -->
+
+<section id="overview">
+  <h2>School Overview</h2>
+  <div class="subsection">
+    
+    <!-- SCHOOL OVERVIEW -->
+<div class="viewers">
+    <div class="overview-container">
+
+        <p>
+            Kibanda Secondary School is a center of academic excellence dedicated to providing quality education, nurturing character, and developing responsible citizens. Since its establishment, the school has remained committed to empowering learners with knowledge, skills, and values necessary for success in a rapidly changing world.
+        </p>
+
+        <p>
+            The school offers a supportive and inclusive learning environment where students are encouraged to achieve their full potential academically, socially, and morally. Through a combination of experienced teachers, modern teaching methods, and a strong emphasis on discipline, the school continues to produce confident, innovative, and productive individuals.
+        </p>
+
+        <p>
+            In addition to academics, the school promotes leadership, sports, cultural activities, and community engagement, ensuring the holistic development of every learner. Our mission is to inspire lifelong learning, integrity, and excellence while preparing students to become future leaders and positive contributors to society.
+        </p>
+    </div>
+</div>
+    
+    
+  </div>
+</section>
+
+
+<section id="board">
+  <h2>Board of Directors</h2>
+  <div class="subsection">
+    
+    <!-- TEAM / LEADERS SECTION -->
+<div class="leaders-section">
+  <div class="leaders-grid">
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>John Doe</h3>
+      <p class="position">Head Teacher</p>
+      <p class="message">Committed to academic excellence and discipline.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Mary Smith</h3>
+      <p class="position">Deputy Head Teacher</p>
+      <p class="message">Ensuring smooth school operations and student welfare.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>James Kato</h3>
+      <p class="position">Director of Studies</p>
+      <p class="message">Dedicated to quality teaching and learning.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Sarah Nakato</h3>
+      <p class="position">Senior Woman Teacher</p>
+      <p class="message">Supporting learners' personal growth and wellbeing.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Peter Ouma</h3>
+      <p class="position">Senior Man Teacher</p>
+      <p class="message">Promoting discipline and leadership among students.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Grace Achieng</h3>
+      <p class="position">Bursar</p>
+      <p class="message">Managing school finances efficiently.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>David Okello</h3>
+      <p class="position">ICT Coordinator</p>
+      <p class="message">Leading digital learning and innovation.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Esther Namusoke</h3>
+      <p class="position">Academic Registrar</p>
+      <p class="message">Ensuring accurate academic records management.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Robert Mugisha</h3>
+      <p class="position">Games Teacher</p>
+      <p class="message">Encouraging sportsmanship and talent development.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Jane Nankya</h3>
+      <p class="position">Guidance Counselor</p>
+      <p class="message">Helping students make informed life decisions.</p>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+  
+
+
+<section id="pta">
+  <h2>PTA Committee</h2>
+  <div class="subsection">
+    
+    
+<!-- TEAM / LEADERS SECTION -->
+<div class="leaders-section">
+  <div class="leaders-grid">
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>John Doe</h3>
+      <p class="position">Head Teacher</p>
+      <p class="message">Committed to academic excellence and discipline.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Mary Smith</h3>
+      <p class="position">Deputy Head Teacher</p>
+      <p class="message">Ensuring smooth school operations and student welfare.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>James Kato</h3>
+      <p class="position">Director of Studies</p>
+      <p class="message">Dedicated to quality teaching and learning.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Sarah Nakato</h3>
+      <p class="position">Senior Woman Teacher</p>
+      <p class="message">Supporting learners' personal growth and wellbeing.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Peter Ouma</h3>
+      <p class="position">Senior Man Teacher</p>
+      <p class="message">Promoting discipline and leadership among students.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Grace Achieng</h3>
+      <p class="position">Bursar</p>
+      <p class="message">Managing school finances efficiently.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>David Okello</h3>
+      <p class="position">ICT Coordinator</p>
+      <p class="message">Leading digital learning and innovation.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Esther Namusoke</h3>
+      <p class="position">Academic Registrar</p>
+      <p class="message">Ensuring accurate academic records management.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Robert Mugisha</h3>
+      <p class="position">Games Teacher</p>
+      <p class="message">Encouraging sportsmanship and talent development.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Jane Nankya</h3>
+      <p class="position">Guidance Counselor</p>
+      <p class="message">Helping students make informed life decisions.</p>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+
+
+
+<section id="facilities">
+  <h2>Our Facilities</h2>
+  <div class="subsection">
+    
+ 
+    <!-- FACILITIES SECTION -->
+<div class="viewers facilities">
+    <div class="overview-container">
+        <div class="facilities-grid">
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="Classrooms">
+                <h3>Modern Classrooms</h3>
+                <p>Spacious and well-ventilated classrooms for effective learning.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="Library">
+                <h3>School Library</h3>
+                <p>Well-stocked library with textbooks and reference materials.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="Laboratory">
+                <h3>Science Laboratory</h3>
+                <p>Fully equipped labs for practical science learning.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="Sports">
+                <h3>Sports Grounds</h3>
+                <p>Open fields for football, athletics, and physical education.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="Dormitory">
+                <h3>Student Dormitories</h3>
+                <p>Safe and comfortable accommodation for boarding students.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="ICT Lab">
+                <h3>ICT Laboratory</h3>
+                <p>Computer lab supporting digital learning and ICT skills.</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>            
+  </div>
+</section>
+
+
+
+<section id="O-feesDetails">
+    <div class="overview-container">
+
+        <h2>O-Level Day Scholars Requirements & Fees</h2>
+
+        <p class="fee-note">
+            The following is the fee structure and requirements for new O-Level day scholars. Lunch is optional and students may choose to either pay or provide food items in kind.
+        </p>
+
+        </div>
+
+        <!-- UNIFORM -->
+        <div class="info-block">
+            <h3>School Uniform (Purchased at School)</h3>
+            <p>
+                Students are required to buy school uniform from the school. This includes:
+                trousers or skirts, T-shirt, and sweater at a total cost of <b>UGX 120,000</b>.
+            </p>
+        </div>
+
+        <!-- LUNCH -->
+        <div class="info-block">
+            <h3>Lunch (Optional)</h3>
+            <p>
+                Lunch contribution is <b>UGX 110,000 per term</b>.<br>
+                Alternatively, students may bring in-kind food items:
+                <br>• 10kg beans
+                <br>• 10kg maize grains
+                <br>• UGX 10,000 cash contribution
+            </p>
+        </div>
+
+        <!-- SCHOOL MATERIALS -->
+        <div class="info-block">
+            <h3>School Requirements (In Kind)</h3>
+            <p>
+                Each student is expected to bring:
+                <br>• 1 broom
+                <br>• 1 ream of photocopying paper
+                <br>• 1 slasher (for cleaning and compound maintenance)
+            </p>
+        </div>
+
+        
+        
+        <!-- O-LEVEL BOARDING SECTION -->
+ 
+    <div class="overview-container">
+        <h2>O-Level Boarding Students Requirements & Fees</h2>
+
+        <p class="fee-note">
+            This section outlines the fees and requirements for O-Level boarding students. It includes tuition, accommodation, meals, and essential school needs.
+        </p>
+        </div>
+
+        <!-- UNIFORM -->
+        <div class="info-block">
+            <h3>School Uniform (Purchased at School)</h3>
+            <p>
+                Boarding students are required to purchase school uniform from the school at a cost of <b>UGX 120,000</b>.
+                This includes trousers/skirts, T-shirts, and sweaters.
+            </p>
+        </div>
+
+        <!-- MEALS -->
+        <div class="info-block">
+            <h3>Meals (Included / Alternative Option)</h3>
+            <p>
+                Meals are provided at school under the boarding package. However, students may alternatively contribute:
+                <br>• 20kg beans
+                <br>• 20kg maize grains
+                <br>• UGX 10,000 cash contribution
+            </p>
+        </div>
+
+        <!-- SCHOOL MATERIALS -->
+        <div class="info-block">
+            <h3>School Requirements (In Kind)</h3>
+            <p>
+                Boarding students must bring:
+                <br>• 1 broom
+                <br>• 1 ream of photocopying paper
+                <br>• 1 slasher
+            </p>
+        </div>
+
+        <!-- PERSONAL ITEMS -->
+        <div class="info-block">
+            <h3>Personal Requirements</h3>
+            <p>
+                Students should come with:
+                <br>• Mattress, bedsheets, and blanket
+                <br>• Mosquito net
+                <br>• Trunk/suitcase
+                <br>• Plate, cup, and spoon
+                <br>• Toiletries (soap, toothpaste, toothbrush)
+                <br>• Torch/flashlight
+                <br>• School bag and stationery
+            </p>
+        </div>
+    </div>
+</section>
+
+
+<section id="A-feesDetails">
+    <div class="overview-container">
+
+        <h2>A-Level Students Requirements & Fees</h2>
+
+        <p class="fee-note">
+            This section outlines the fees and requirements for A-Level students (Senior 5 and Senior 6). It includes tuition, boarding/day options, and essential school requirements.
+        </p>
+        </div>
+
+        <!-- UNIFORM -->
+        <div class="info-block">
+            <h3>School Uniform (Purchased at School)</h3>
+            <p>
+                A-Level students are required to purchase school uniform at <b>UGX 120,000</b>.
+                This includes trousers/skirts, T-shirts, and sweaters.
+            </p>
+        </div>
+
+        <!-- MEALS -->
+        <div class="info-block">
+            <h3>Meals</h3>
+            <p>
+                Boarding students receive meals at school. Day students may opt for lunch contribution:
+                <br>• UGX 110,000 per term OR
+                <br>• 10kg beans, 20kg maize grains, and UGX 10,000 cash
+            </p>
+        </div>
+
+        <!-- SCHOOL MATERIALS -->
+        <div class="info-block">
+            <h3>School Requirements (In Kind)</h3>
+            <p>
+                Students are required to bring:
+                <br>• 1 broom
+                <br>• 1 ream of photocopying paper
+                <br>• 1 slasher
+            </p>
+        </div>
+
+        <!-- PERSONAL ITEMS -->
+        <div class="info-block">
+            <h3>Personal Requirements</h3>
+            <p>
+                Students should come with:
+                <br>• Mattress, bedsheets, and blanket
+                <br>• Mosquito net
+                <br>• Trunk/suitcase
+                <br>• Plate, cup, and spoon
+                <br>• Toiletries (soap, toothpaste, toothbrush)
+                <br>• Scientific calculator (for science students)
+                <br>• School bag and stationery
+            </p>
+        </div>
+    
+  </div>
+</section>
+
+
+
+
+<section id="teachers">
+  <h2>Academic Staff Members</h2>
+  <div class="subsection">
+     
+    <!-- TEAM / LEADERS SECTION -->
+<div class="leaders-section">
+  <div class="leaders-grid">
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>John Kato</h3>
+      <p class="position">Mathematics</p>
+      <p class="message">I help learners build strong logical thinking and problem-solving skills.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Mary Nanyonga</h3>
+      <p class="position">English Language</p>
+      <p class="message">I guide students to express themselves clearly and confidently.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>James Okello</h3>
+      <p class="position">Physics</p>
+      <p class="message">I simplify science to help learners understand the world around them.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Sarah Atim</h3>
+      <p class="position">Biology</p>
+      <p class="message">I make life sciences practical and easy to understand.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Peter Ouma</h3>
+      <p class="position">Chemistry</p>
+      <p class="message">I explain chemical reactions in a simple and practical way.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Grace Auma</h3>
+      <p class="position">Geography</p>
+      <p class="message">I help learners understand the environment and the earth.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>David Okello</h3>
+      <p class="position">ICT</p>
+      <p class="message">I prepare students for the digital and technological world.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Esther Namusoke</h3>
+      <p class="position">History</p>
+      <p class="message">I bring past events to life for better understanding of society.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Robert Mugisha</h3>
+      <p class="position">Agriculture</p>
+      <p class="message">I teach practical farming and modern agricultural skills.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Jane Nankya</h3>
+      <p class="position">CRE / IRE</p>
+      <p class="message">I guide learners in moral values and spiritual growth.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Brian Kato</h3>
+      <p class="position">Mathematics</p>
+      <p class="message">I strengthen students’ confidence in solving numerical problems.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Faith Nalwoga</h3>
+      <p class="position">English Literature</p>
+      <p class="message">I develop strong reading, writing, and interpretation skills.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Isaac Odoi</h3>
+      <p class="position">Chemistry</p>
+      <p class="message">I make chemistry experiments easy to understand and enjoy.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Gladys Auma</h3>
+      <p class="position">Biology</p>
+      <p class="message">I inspire curiosity about living things and nature.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Henry Ouma</h3>
+      <p class="position">ICT</p>
+      <p class="message">I promote computer literacy and modern technology skills.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Sharon Nanyonga</h3>
+      <p class="position">Literature</p>
+      <p class="message">I help learners analyze stories and improve creativity.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Simon Odongo</h3>
+      <p class="position">Agriculture</p>
+      <p class="message">I train learners in practical and modern farming methods.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Rose Namirembe</h3>
+      <p class="position">CRE</p>
+      <p class="message">I guide students in ethics, values, and spirituality.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Michael Waiswa</h3>
+      <p class="position">Mathematics</p>
+      <p class="message">I help students develop strong analytical skills.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Norah Kuteesa</h3>
+      <p class="position">English</p>
+      <p class="message">I improve communication and writing skills.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Fred Bukenya</h3>
+      <p class="position">Physics</p>
+      <p class="message">I make physics simple, practical, and understandable.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Linda Auma</h3>
+      <p class="position">Biology</p>
+      <p class="message">I inspire learners to explore life sciences deeply.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Patrick Lutaaya</h3>
+      <p class="position">Geography</p>
+      <p class="message">I help learners understand global environments.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Beatrice Namukasa</h3>
+      <p class="position">English</p>
+      <p class="message">I build confidence in reading and communication.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Daniel Kizza</h3>
+      <p class="position">Physics</p>
+      <p class="message">I simplify scientific concepts for better understanding.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Lucy Arach</h3>
+      <p class="position">Mathematics</p>
+      <p class="message">I help learners excel in numerical thinking.</p>
+    </div>
+
+  </div>
+</div>
+  </div>
+</section>
+
+
+
+<section id="o-level">
+    <div class="overview-container">
+        <h2>O-Level Academic Structure</h2>
+
+        <p class="fee-note">
+            The O-Level academic program is organized into departments to ensure effective teaching, learning, and subject specialization.
+        </p>
+
+        <!-- SCIENCE DEPARTMENT -->
+        <div class="info-block">
+            <h3>Science Department</h3>
+            <p>
+                This department focuses on developing scientific knowledge and practical skills.
+                <br><br>
+                <b>Subjects:</b> Biology, Chemistry, Physics, Mathematics, Agriculture
+            </p>
+        </div>
+
+        <!-- HUMANITIES -->
+        <div class="info-block">
+            <h3>Humanities Department</h3>
+            <p>
+                This department helps students understand society, history, and environment.
+                <br><br>
+                <b>Subjects:</b> History, Geography, CRE/IRE, Literature in English
+            </p>
+        </div>
+
+        <!-- LANGUAGES -->
+        <div class="info-block">
+            <h3>Languages Department</h3>
+            <p>
+                This department strengthens communication and language skills.
+                <br><br>
+                <b>Subjects:</b> English Language, Kiswahili (or Local Language), Literature
+            </p>
+        </div>
+
+        <!-- PRACTICAL / VOCATIONAL -->
+        <div class="info-block">
+            <h3>Practical & Vocational Department</h3>
+            <p>
+                This department equips students with ICT and life skills for the modern world.
+                <br><br>
+                <b>Subjects:</b> ICT, Entrepreneurship, Computer Studies, Life Skills
+            </p>
+        </div>
+
+        <!-- OVERALL GOAL -->
+        <div class="info-block">
+            <h3>Academic Goal</h3>
+            <p>
+                The O-Level program aims to build a strong foundation for students to succeed in national examinations (UCE)
+                and prepare them for advanced studies at A-Level.
+            </p>
+        </div>
+
+    </div>
+</div
+    
+  </div>
+</section>
+
+
+<section id="a-level">
+    <div class="overview-container">
+        <h2>A-Level Academic Structure</h2>
+
+        <p class="fee-note">
+            Kibanda Secondary School offers a well-structured A-Level programme designed to prepare learners for higher education and professional careers. Students are guided to choose subjects in either Sciences or Arts based on their abilities and career goals.
+        </p>
+
+        <!-- SCIENCES -->
+        <div class="info-block">
+            <h3>Science Department</h3>
+            <p>
+                At Kibanda Secondary School, the Science Department equips learners with strong analytical and practical skills required in science-related careers.
+                Learners are trained through both theory and practical work in well-organized laboratory sessions.
+                <br><br>
+                <b>Subjects Offered:</b> Biology, Chemistry, Physics, Mathematics, ICT
+            </p>
+        </div>
+
+        <!-- ARTS -->
+        <div class="info-block">
+            <h3>Arts Department</h3>
+            <p>
+                The Arts Department at Kibanda Secondary School focuses on developing communication, critical thinking, and leadership skills.
+                It prepares learners for careers in education, law, administration, and social sciences.
+                <br><br>
+                <b>Subjects Offered:</b> History, Geography, Economics, Literature in English, Divinity, Entrepreneurship, General Paper
+            </p>
+        </div>
+
+        <!-- GUIDANCE -->
+        <div class="info-block">
+            <h3>Academic Guidance</h3>
+            <p>
+                Kibanda Secondary School provides continuous academic guidance to help students select subject combinations that match their future careers.
+                Regular assessments, teacher support, and academic follow-up ensure that every learner performs to the best of their ability.
+            </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<section id="results">
+    <div class="results-header">
+        <h1>Kibanda Secondary School Results</h1>
+        <p>
+            Kibanda Secondary School is proud of its academic performance in national examinations.
+            Below is a summary of our O-Level and A-Level results.
+        </p>
+    </div>
+
+    <!-- O-LEVEL RESULTS -->
+    <div class="results-section">
+        <h2>O-Level (UCE) Results</h2>
+
+        <div class="result-card">
+            <h3>Performance Summary</h3>
+            <p>
+                Kibanda Secondary School continues to record improved performance in UCE examinations.
+                Most students pass in Division 1 and Division 2.
+            </p>
+        </div>
+
+        <div class="result-card">
+            <h3>Key Highlights</h3>
+            <p>
+                • High pass rate in sciences and mathematics<br>
+                • Improved English and ICT performance<br>
+                • Strong discipline contributing to academic success
+            </p>
+        </div>
+    </div>
+
+    <!-- A-LEVEL RESULTS -->
+    <div class="results-section">
+        <h2>A-Level (UACE) Results</h2>
+
+        <div class="result-card">
+            <h3>Performance Summary</h3>
+            <p>
+                Our A-Level students perform well in national examinations with many qualifying for university admission each year.
+            </p>
+        </div>
+
+        <div class="result-card">
+            <h3>Key Highlights</h3>
+            <p>
+                • Strong performance in science combinations (PCM, PCB)<br>
+                • Improved arts results in humanities subjects<br>
+                • Increased university admission rate
+            </p>
+        </div>
+    </div>
+
+    <!-- TOP STUDENTS -->
+    <div class="results-section">
+        <h2>Top Performing Students</h2>
+
+        <div class="result-card">
+            <h3>Academic Excellence</h3>
+            <p>
+                Kibanda Secondary School recognizes outstanding students every year for their academic excellence and discipline.
+                These students serve as role models to others.
+            </p>
+        </div>
+    </div>
+
+</div>
+    
+    
+  </div>
+</section>
+
+
+<section id="leadership">
+  <h2>Leadership</h2>
+  <div class="subsection">
+    
+    <!-- STUDENT LEADERSHIP SECTION -->
+<div class="leaders-section">
+  <div class="leaders-grid">
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>John Kato</h3>
+      <p class="position">Head Prefect</p>
+      <p class="message">Leads students in discipline and represents the student body.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Mary Nanyonga</h3>
+      <p class="position">Deputy Head Prefect</p>
+      <p class="message">Assists in managing student activities and leadership duties.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>James Okello</h3>
+      <p class="position">Academic Prefect</p>
+      <p class="message">Encourages students to focus on studies and academic excellence.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Sarah Atim</h3>
+      <p class="position">Games Prefect</p>
+      <p class="message">Promotes sports and physical activities in school.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Peter Ouma</h3>
+      <p class="position">Discipline Prefect</p>
+      <p class="message">Ensures students follow school rules and maintain order.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Grace Auma</h3>
+      <p class="position">Health Prefect</p>
+      <p class="message">Promotes cleanliness and good health habits in school.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>David Okello</h3>
+      <p class="position">Entertainment Prefect</p>
+      <p class="message">Organizes school events, music, and entertainment activities.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Esther Namusoke</h3>
+      <p class="position">Time Keeper</p>
+      <p class="message">Ensures punctuality during lessons and school programs.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Robert Mugisha</h3>
+      <p class="position">Library Prefect</p>
+      <p class="message">Ensures proper use and discipline in the library.</p>
+    </div>
+
+    <div class="leader-card">
+      <img src="https://i.postimg.cc/GmCVNWTB/head-teacher-Pearl-of-africa-international-school-scaled.jpg" alt="">
+      <h3>Jane Nankya</h3>
+      <p class="position">Sanitation Prefect</p>
+      <p class="message">Maintains cleanliness and hygiene in school surroundings.</p>
+    </div>
+
+  </div>
+</div>
+    
+  </div>
+</section>
+
+
+<section id="clubs">
+  <h2>Clubs</h2>
+  <div class="subsection">
+    
+    <!-- CLUBS SECTION -->
+<div class="viewers clubs">
+    <div class="overview-container">
+        <div class="facilities-grid">
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Science Club</h3>
+                <p><b>Motto:</b> Explore • Discover • Innovate</p>
+                <p>We conduct experiments, research, and science innovations to build practical skills.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>ICT Club</h3>
+                <p><b>Motto:</b> Code • Create • Connect</p>
+                <p>We promote computer skills, programming, and digital innovation among learners.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Debate Club</h3>
+                <p><b>Motto:</b> Speak with Logic</p>
+                <p>We build confidence in public speaking, argumentation, and critical thinking.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Mathematics Club</h3>
+                <p><b>Motto:</b> Think • Solve • Achieve</p>
+                <p>We strengthen problem-solving skills and love for mathematics.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Environmental Club</h3>
+                <p><b>Motto:</b> Save Nature, Save Life</p>
+                <p>We promote tree planting, cleanliness, and environmental conservation.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Music & Drama Club</h3>
+                <p><b>Motto:</b> Talent in Action</p>
+                <p>We develop talents in music, dance, acting, and cultural performances.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Religious Union</h3>
+                <p><b>Motto:</b> Faith • Unity • Discipline</p>
+                <p>We strengthen moral values, spiritual growth, and unity among students.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Agriculture Club</h3>
+                <p><b>Motto:</b> Grow to Sustain</p>
+                <p>We learn modern farming methods and promote agricultural development.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+    
+  </div>
+</section>
+
+
+<section id="sports">
+  <h2>Sports</h2>
+  <div class="subsection">
+     
+     <!-- SPORTS SECTION -->
+<div class="viewers sports">
+    <div class="overview-container">
+        <div class="facilities-grid">
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Football</h3>
+                <p><b>Motto:</b> Play with Passion</p>
+                <p>We develop teamwork, discipline, and physical fitness through football competitions.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Athletics</h3>
+                <p><b>Motto:</b> Run for Excellence</p>
+                <p>We train students in track and field events to build speed, strength, and endurance.</p>
+            </div>
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Netball</h3>
+                <p><b>Motto:</b> Unity in Action</p>
+                <p>We promote teamwork, coordination, and discipline through netball activities.</p>
+            </div>
+
+
+            <div class="facility-card">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <h3>Basketball</h3>
+                <p><b>Motto:</b> Aim High, Play Hard</p>
+                <p>We develop agility, strategy, and teamwork through basketball training.</p>
+            </div>
+        </div>
+    </div>
+</div>
+     
+  </div>
+</section>
+
+<section id="updates">
+  <style>
+    h5 {
+      font-size: 16px;
+      padding: 7px 1px;
+      margin:20px 7px;
+      color: green;
+      text-align: center;
+      border:1px solid brown;
+      border-radius:20px;
+    }
+
+    /* =========================
+       CATEGORY BUTTONS
+    ========================= */
+    .category-gridn {
+      display: flex;
+      overflow-x: auto;
+      gap: 13px;
+      margin: 18px 7px;
+    }
+
+    .category-gridn button {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 18px;
+      border: 1px solid blue;
+      background: #ddd;
+      cursor: pointer;
+      font-weight: bold;
+      white-space: nowrap;
+      transition: background 0.3s, color 0.3s, border 0.3s;
+    }
+
+    .category-gridn button.active {
+      background: #0b3d91;
+      color: white;
+      border: 1px solid yellow;
+    }
+
+    /* POST ITEM STYLES */
+    .post-itemn {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 15px 7px;
+      background-color: #f9f9f9;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+
+    .post-itemn:hover {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .post-itemn h3 {
+      margin-top: 0;
+    }
+
+    .post-metan {
+      font-size: 0.7em;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .post-itemn img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+    .modaln {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 2px;
+    }
+    
+    .h5n {
+        font-size:20px;
+        text-align:center;
+        color:brown;
+        margin-bottom:7px;
+    }
+    
+    .modal-contentn {
+      background: white;
+      width: 100%;
+      max-width: 490px;      
+      border-radius: 12px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow: auto;
+      position: relative;
+      margin:10px;
+    }
+
+    .close-btnn {
+      position: absolute;
+      top: 1px;
+      right: 20px;
+      font-size: 2.0em;
+      font-weight: bold;
+      color: red;
+      cursor: pointer;
+    }
+
+    .full-imagen {
+  width: 100%;
+  max-height: 300px; /* or a smaller value like 200px if desired */
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+  </style>
+</head>
+<body>
+  <h5>EDUCATION FOR NATION BUILDING</h5>
+  <div class="category-gridn">
+    <button onclick="filterByCategoryn('All')" class="active" data-category="All">All</button>
+    <button onclick="filterByCategoryn('Notices')" data-category="Notices">Notices</button>
+    <!-- Repeat for other buttons -->
+    <button onclick="filterByCategoryn('Academic')">Academic</button>
+    <button onclick="filterByCategoryn('Announcements')">Announcements</button>
+    <button onclick="filterByCategoryn('Events')">Events</button>
+    <button onclick="filterByCategoryn('Achievements')">Achievements</button>
+    <button onclick="filterByCategoryn('Opportunities')">Opportunities</button>
+    <button onclick="filterByCategoryn('Admission')">Admission</button>
+    <button onclick="filterByCategoryn('Gallery')">Gallery</button>
+  </div>
+  <div id="postNlist"></div>
+
+  <!-- Modal for full post view -->
+  <div id="fullViewNModal" class="modaln">
+    <div class="modal-contentn">
+      <span class="close-btnn" onclick="closeFullViewn()">&times;</span>
+      <div id="fullPostNContent"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+/* ---------------------------
+   FIREBASE CONFIG
+--------------------------- */
+const firebaseConfig = {
+  apiKey: "AIzaSyDeSXxGA40hufPzOXHHIIS7JZWy7RYkROg",
+  authDomain: "kibanda-secondary-school-48547.firebaseapp.com",
+  projectId: "kibanda-secondary-school-48547",
+  storageBucket: "kibanda-secondary-school-48547.appspot.com",
+  messagingSenderId: "397769328330",
+  appId: "1:397769328330:web:113b7b99a25d3197329633",
+  measurementId: "G-WFS9WX0VP5"
+};
+
+/* ---------------------------
+   INITIALIZE FIREBASE
+--------------------------- */
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let postsN = [];
+
+/* ---------------------------
+   LOAD POSTS
+--------------------------- */
+async function loadPostsN() {
+  try {
+    postsN = [];
+
+    const snapshot = await getDocs(collection(db, "posts"));
+
+    snapshot.forEach((docItem) => {
+      postsN.push({
+        id: docItem.id,
+        ...docItem.data()
+      });
+    });
+
+    // Newest posts first
+    postsN.sort((a, b) => {
+      return new Date(b.date) - new Date(a.date);
+    });
+
+    renderPostsN("All");
+
+  } catch (error) {
+    console.error("Error loading posts:", error);
+
+    document.getElementById("postNlist").innerHTML =
+      "<p style='text-align:center;'>Failed to load posts.</p>";
+  }
+}
+
+/* ---------------------------
+   TEXT HELPERS
+--------------------------- */
+function truncateTextN(text = "", maxLength) {
+  if (text.length <= maxLength) return text;
+  return text.substring(0, maxLength) + "...";
+}
+
+function formatTextN(text = "") {
+
+  // Convert URLs to clickable links
+  text = text.replace(
+    /(https?:\/\/[^\s]+)/g,
+    '<a href="$1" target="_blank">$1</a>'
+  );
+
+  // Preserve line breaks
+  text = text.replace(/\n/g, "<br>");
+
+  return text;
+}
+
+/* ---------------------------
+   RENDER POSTS
+--------------------------- */
+function renderPostsN(filter = "All") {
+
+  const postList = document.getElementById("postNlist");
+  postList.innerHTML = "";
+
+  const filteredPosts =
+    filter === "All"
+      ? postsN
+      : postsN.filter(post => post.category === filter);
+
+  if (filteredPosts.length === 0) {
+    postList.innerHTML = `
+      <p style="text-align:center;">
+        No posts found.
+      </p>
+    `;
+    return;
+  }
+
+  filteredPosts.forEach(post => {
+
+    const div = document.createElement("div");
+    div.className = "post-itemn";
+
+    div.innerHTML = `
+      <h3 class="h5n">${truncateTextN(post.title || "", 15)}</h3>
+
+      <div class="post-metan">
+        ${post.date || ""} | ${post.category || ""}
+      </div>
+
+      ${
+        post.image
+          ? `<img src="${post.image}" alt="${post.title || ""}">`
+          : ""
+      }
+
+      <p>
+        ${truncateTextN(post.description || "", 30)}
+      </p>
+    `;
+
+    div.addEventListener("click", () => {
+      openFullViewn(post);
+    });
+
+    postList.appendChild(div);
+  });
+}
+
+/* ---------------------------
+   CATEGORY FILTER
+--------------------------- */
+window.filterByCategoryn = function(category) {
+
+  document
+    .querySelectorAll(".category-gridn button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  document
+    .querySelectorAll(".category-gridn button")
+    .forEach(btn => {
+      if (btn.innerText.trim() === category) {
+        btn.classList.add("active");
+      }
+    });
+
+  renderPostsN(category);
+};
+
+/* ---------------------------
+   OPEN FULL POST
+--------------------------- */
+function openFullViewn(post) {
+
+  const modal = document.getElementById("fullViewNModal");
+  const contentDiv = document.getElementById("fullPostNContent");
+
+  contentDiv.innerHTML = `
+    <h2 class="h5n">${post.title || ""}</h2>
+
+    <div class="post-metan">
+      ${post.date || ""}
+      |
+      ${post.category || ""}
+    </div>
+
+    ${
+      post.image
+        ? `
+          <img
+            src="${post.image}"
+            class="full-imagen"
+            alt="${post.title || ""}"
+          >
+        `
+        : ""
+    }
+
+    <div class="full-description">
+      ${formatTextN(post.description || "")}
+    </div>
+  `;
+
+  document.getElementById("fullViewNModal").style.display = "flex";
+}
+
+/* ---------------------------
+   CLOSE FULL POST
+--------------------------- */
+window.closeFullViewn = function() {
+  document.getElementById("fullViewNModal").style.display = "none";
+};
+
+/* ---------------------------
+   CLOSE WHEN CLICKING OUTSIDE
+--------------------------- */
+document.addEventListener("click", function(e) {
+
+  const modal = document.getElementById("fullViewNModal");
+
+  if (e.target === modal) {
+    closeFullViewn();
+  }
+});
+
+/* ---------------------------
+   ESC KEY CLOSE
+--------------------------- */
+document.addEventListener("keydown", function(e) {
+
+  if (e.key === "Escape") {
+    closeFullViewn();
+  }
+});
+
+/* ---------------------------
+   START APP
+--------------------------- */
+window.onload = async () => {
+  await loadPostsN();
+};
+</script>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="subsection">
+     
+     <!-- GALLERY SECTION -->
+<div class="viewers gallery">
+    <div class="overview-container">
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">School Main Building</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Science Laboratory</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Library Section</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Sports Ground</span>
+            </div>
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Science Laboratory</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Library Section</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Sports Ground</span>
+            </div>
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Science Laboratory</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Library Section</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Sports Ground</span>
+            </div>
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Science Laboratory</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Library Section</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Sports Ground</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">Students in Class</span>
+            </div>
+
+            <div class="gallery-item" onclick="openGallery(this)">
+                <img src="https://i.postimg.cc/wMJT1h9C/images-(3).jpg" alt="">
+                <span class="caption">School Assembly</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- POPUP VIEW -->
+<div id="galleryPopup" class="gallery-popup" onclick="closeGallery()">
+    <div class="popup-content" onclick="event.stopPropagation()">
+        <img id="popupImg">
+        <p id="popupCaption"></p>
+    </div>
+</div>
+
+     
+     
+  </div>
+</section>
+
+
+<section id="contact">
+     <!-- CONTACT PAGE -->
+        <div class="contact-header">
+            <h1>Contact Kibanda Secondary School</h1>
+            <p>
+                We are always happy to hear from parents, students, and the community. Reach out to us using the details below.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <h3>School Address</h3>
+                <p> Kiryandongo</br> Kampala Gulu Highway</br>Opposite KTI.</p>
+                <p>Uganda</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Phone Contacts</h3>
+                <p>+256 700 000 000</p>
+                <p>+256 780 000 000</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Email</h3>
+                <p>info@kibandasec.sc.ug</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Office Hours</h3>
+                <p>Monday - Friday</p>
+                <p>8:00 AM - 5:00 PM</p>
+            </div>
+
+        </div>
+
+        <!-- MAP SECTION -->
+        <div class="map-box">
+            <h2>Our Location</h2>
+
+            <iframe 
+src="https://www.google.com/maps?q=Uganda&output=embed"
+width="100%" 
+height="350" 
+style="border:0; border-radius:10px;" 
+allowfullscreen="" 
+loading="lazy">
+</iframe>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form-box">
+
+            <h2>Send Us a Message</h2>
+
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+     
+  </div>
+</section>
+
+
+
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- SCHOOL INFO -->
+    <div class="footer-section">
+      <h3>Kibanda Secondary School</h3>
+      <p>
+        Providing quality education, leadership,
+        discipline, innovation, and excellence.
+      </p>
+    </div>
+    
+   <!-- QUICK LINKS -->  <!-- QUICK LINKS -->
+<div class="footer-section">
+    <h4>Quick Links</h4>
+
+    <a href="#home" data-target="home">Home</a>
+
+    <a href="#overview" data-target="overview">About</a>
+
+    <a href="#updates" data-target="updates">Updates</a>
+
+    <a href="#contact" data-target="contact">Contact</a>
+
+    <a href="#gallery" data-target="gallery">Gallery</a>
+</div>
+
+<!-- RESOURCES -->
+<div class="footer-section">
+    <h4>Resources</h4>
+
+    <a href="#results" data-target="results">Downloads</a>
+
+    <a href="#updates" data-target="updates">News</a>
+
+    <a href="#sports" data-target="sports">Events</a>
+
+    <a href="#fees" data-target="fees">School Calendar</a>
+</div>
+
+
+<!-- CONTACT -->  
+<div class="footer-section">  
+  <h4>Contact</h4>  
+  <p>+256 XXX XXX XXX</p>  
+  <p>info@kibandasecondary.sch.ug</p>  
+  <p> Kiryandongo, Kampala, Uganda</p>  
+</div>
+  </div> 
+  
+  
+
+  <div class="footer-bottom" style="text-align:center; margin-top:10px;">
+    <p>© 2026 Kibanda Secondary School. All Rights Reserved.</p>
+    <p>
+    <a style="text-decoration:none;color:white;"href="tel:0788737517">click here to call David developer</a></p>
+  </div>
+</footer>
+<!-- Scroll to top -->
+<a href="#home" class="top" id="topBtn">↑</a>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const closeBtn = document.getElementById("closeBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const sections = document.querySelectorAll("section");
+const topBtn = document.getElementById("topBtn");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+
+// Open menu
+menuBtn.onclick = () => {
+  mobileMenu.classList.add("active");
+  closeBtn.style.display = "block";
+};
+// Close menu
+closeBtn.onclick = () => {
+  mobileMenu.classList.remove("active");
+  closeBtn.style.display = "none";
+};
+
+// Helper to hide all sections
+function hideAllSections() {
+  sections.forEach(sec => sec.classList.remove("active"));
+}
+
+// Show a specific section
+function showSection(id) {
+  hideAllSections();
+  const section = document.getElementById(id);
+  if (section) {
+    section.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+// Handle main menu links
+document.querySelectorAll('.mobile-menu a').forEach(link => {
+  link.onclick = (e) => {
+    e.preventDefault();
+    const target = link.getAttribute("data-target");
+    if (target) {
+      showSection(target);
+      mobileMenu.classList.remove("active");
+      closeBtn.style.display = "none";
+    }
+  };
+});
+
+// Toggle submenus
+document.querySelectorAll('.dropdown > a').forEach(link => {
+  link.onclick = (e) => {
+    e.preventDefault();
+    const submenu = link.nextElementSibling;
+    submenu.classList.toggle("active");
+    // Close other submenus
+    document.querySelectorAll('.submenu').forEach(sm => {
+      if (sm !== submenu) sm.classList.remove('active');
+    });
+  };
+});
+
+// Handle submenu item clicks
+document.querySelectorAll('.submenu a').forEach(link => {
+  link.onclick = (e) => {
+    e.preventDefault();
+    const target = link.getAttribute("data-target");
+    if (target) {
+      showSection(target);
+      // Close all submenus
+      document.querySelectorAll('.submenu').forEach(sm => sm.classList.remove('active'));
+      // Close menu
+      mobileMenu.classList.remove("active");
+      closeBtn.style.display = "none";
+    }
+  };
+});
+
+// Handle footer links
+document.querySelectorAll('.footer-section a').forEach(link => {
+  link.onclick = (e) => {
+    e.preventDefault();
+
+    const target = link.getAttribute("data-target");
+
+    if (target) {
+      showSection(target);
+    }
+  };
+});
+
+// ===============================
+// CUSTOM POPUP WITH AUTO CLOSE
+// ===============================
+
+let popupTimeout;
+
+function showPopup(message) {
+  const popup = document.getElementById("customPopup");
+  const popupMessage = document.getElementById("popupMessage");
+
+  popupMessage.textContent = message;
+
+  popup.style.display = "flex";
+
+  // Trigger fade-in
+  setTimeout(() => {
+    popup.classList.add("show");
+  }, 10);
+
+  // Clear previous timeout
+  clearTimeout(popupTimeout);
+
+  // Auto close after 5 seconds
+  popupTimeout = setTimeout(() => {
+    popup.classList.remove("show");
+
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 500); // Matches CSS transition time
+  }, 5000);
+}
+
+// ===============================
+// SEARCH FUNCTIONALITY
+// ===============================
+
+searchBtn.onclick = () => {
+  const query = searchInput.value.toLowerCase().trim();
+
+  if (query === "") {
+    showPopup("Please enter a search keyword.");
+    return;
+  }
+
+  let found = false;
+
+  sections.forEach(sec => {
+    if (sec.innerText.toLowerCase().includes(query)) {
+      hideAllSections();
+      sec.classList.add("active");
+      found = true;
+    }
+  });
+
+  if (!found) {
+    showPopup("Search result not found. Please try another keyword.");
+  }
+};
+
+// ===============================
+// EXAMPLE USAGE
+// ===============================
+
+function someFunction() {
+  showPopup("This page says");
+}
+
+// Show back to top button
+window.onscroll = () => {
+  topBtn.style.display = window.scrollY > 300 ? "flex" : "none";
+};
+
+topBtn.onclick = (e) => {
+  e.preventDefault();
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+};
+
+// Initialize: show home
+hideAllSections();
+document.getElementById("home").classList.add("active");
+</script>
+
+</body>
+</html>
